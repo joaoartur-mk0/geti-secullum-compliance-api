@@ -7,6 +7,8 @@ adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-11-27
+
 ### Fixed
 - O Traefik deixa de tentar emitir certificado do Let's Encrypt para o painel e a API.
   Os dois domínios passam pelo proxy do Cloudflare, onde o desafio TLS-ALPN nunca chega à
@@ -133,5 +135,6 @@ telas de histórico/ranking/revisão mensal.
 - `VITE_API_URL` configurável por ambiente, injetada no build de produção do frontend.
 - Docker Compose de produção com serviço de frontend.
 
-[Unreleased]: https://github.com/joaoartur-mk0/geti-secullum-compliance-api/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/joaoartur-mk0/geti-secullum-compliance-api/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/joaoartur-mk0/geti-secullum-compliance-api/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/joaoartur-mk0/geti-secullum-compliance-api/releases/tag/v1.0.0
