@@ -7,6 +7,12 @@ adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Fixed
+- O Traefik deixa de tentar emitir certificado do Let's Encrypt para o painel e a API.
+  Os dois domínios passam pelo proxy do Cloudflare, onde o desafio TLS-ALPN nunca chega à
+  origem, e as tentativas geravam milhares de erros 429 por dia no log do Traefik. Os
+  roteadores seguem com TLS; nada muda para quem acessa.
+
 ## [1.0.0] - 2026-11-14
 
 Primeira versão numerada desde que o sistema entrou em uso real (cliente em produção).

@@ -64,8 +64,10 @@ services:
       # Domínio vindo de variável de ambiente (.env): APP_DOMAIN=api.seudominio.com.br
       - traefik.http.routers.secullum-compliance-app.rule=Host(`${APP_DOMAIN}`)
       - traefik.http.routers.secullum-compliance-app.entrypoints=websecure
+      # Sem certresolver: o domínio passa pelo proxy do Cloudflare, que termina o TLS,
+      # então o desafio TLS-ALPN do Let's Encrypt nunca chega aqui. A origem usa o
+      # certificado padrão do Traefik (Cloudflare em SSL "Full").
       - traefik.http.routers.secullum-compliance-app.tls=true
-      - traefik.http.routers.secullum-compliance-app.tls.certresolver=${TRAEFIK_CERT_RESOLVER:-letsencrypt}
       - traefik.http.services.secullum-compliance-app.loadbalancer.server.port=8080
 
   # Painel administrativo (build multi-stage Node -> nginx). Serve só estático; a
@@ -93,7 +95,7 @@ services:
       - traefik.http.routers.secullum-compliance-frontend.rule=Host(`${WEB_DOMAIN}`)
       - traefik.http.routers.secullum-compliance-frontend.entrypoints=websecure
       - traefik.http.routers.secullum-compliance-frontend.tls=true
-      - traefik.http.routers.secullum-compliance-frontend.tls.certresolver=${TRAEFIK_CERT_RESOLVER:-letsencrypt}
+      # Sem certresolver: mesmo motivo do serviço app.
       - traefik.http.services.secullum-compliance-frontend.loadbalancer.server.port=80
 
   rabbitmq:
