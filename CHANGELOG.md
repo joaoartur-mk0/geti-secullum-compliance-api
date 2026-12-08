@@ -7,6 +7,12 @@ adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Changed
+- O painel e a API voltam a ter certificado do Let's Encrypt na origem, emitido pelo resolver
+  `cloudflare` do Traefik da Geti (desafio por DNS, que funciona atrás do proxy do Cloudflare).
+  Antes a origem usava o certificado padrão do Traefik. Nada muda para quem acessa; permite
+  passar o Cloudflare para SSL "Full (strict)".
+
 ## [1.0.1] - 2026-11-27
 
 ### Fixed
